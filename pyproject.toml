@@ -4,8 +4,8 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "rock-paper-scissors"
-version = "2.2.0"
-description = "A polished CLI Rock Paper Scissors suite with RPSLS, AI opponents, tournaments, and stats."
+version = "2.6.0"
+description = "A polished CLI suite: Rock Paper Scissors, RPSLS, tic-tac-toe, higher-or-lower, hangman, codebreaker, memory, and scramble."
 readme = "README.md"
 requires-python = ">=3.10"
 license = { text = "MIT" }

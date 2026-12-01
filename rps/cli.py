@@ -9,6 +9,7 @@ from pathlib import Path
 
 from rps import __version__
 from rps.ai import AIStrategy, available_ais, create_ai, play_ai_match, run_tournament
+from rps.arcade import run_code, run_guess, run_hangman, run_memory, run_scramble, run_tictactoe
 from rps.game import (
     ICONS,
     Choice,
@@ -74,7 +75,19 @@ def format_choice(choice: Choice | str, use_icons: bool = True) -> str:
 def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(
         prog="rock-paper-scissors",
-        description="Rock Paper Scissors (classic) and RPSLS (lizard/spock).",
+        description="Rock Paper Scissors, RPSLS, tic-tac-toe, higher-or-lower, hangman, codebreaker, memory, and scramble.",
+    )
+    parser.add_argument(
+        "--game",
+        choices=("rps", "tictactoe", "guess", "hangman", "code", "memory", "scramble"),
+        default="rps",
+        help="Which game to play (default: rps).",
+    )
+    parser.add_argument(
+        "--opponent",
+        choices=("random", "perfect"),
+        default="perfect",
+        help="Tic-tac-toe opponent (default: perfect minimax).",
     )
     parser.add_argument(
         "--mode",
@@ -350,6 +363,19 @@ def main(argv: list[str] | None = None) -> int:
 
     if args.best_of is not None and args.best_of < 1:
         parser.error("--best-of must be a positive integer")
+
+    if args.game == "tictactoe":
+        return run_tictactoe(seed=args.seed, opponent=args.opponent, no_color=args.no_color)
+    if args.game == "guess":
+        return run_guess(seed=args.seed, no_color=args.no_color)
+    if args.game == "hangman":
+        return run_hangman(seed=args.seed, no_color=args.no_color)
+    if args.game == "code":
+        return run_code(seed=args.seed, no_color=args.no_color)
+    if args.game == "memory":
+        return run_memory(seed=args.seed, no_color=args.no_color)
+    if args.game == "scramble":
+        return run_scramble(seed=args.seed, no_color=args.no_color)
 
     return run_game(
         mode=args.mode,
