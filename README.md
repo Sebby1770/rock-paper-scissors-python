@@ -2,10 +2,10 @@
 
 [![CI](https://github.com/sebastianforbes/rock-paper-scissors-python/actions/workflows/ci.yml/badge.svg)](https://github.com/sebastianforbes/rock-paper-scissors-python/actions/workflows/ci.yml)
 [![Python 3.10+](https://img.shields.io/badge/python-3.10%2B-blue.svg)](https://www.python.org/downloads/)
-[![Version](https://img.shields.io/badge/version-2.2.0-brightgreen.svg)](./pyproject.toml)
+[![Version](https://img.shields.io/badge/version-2.6.0-brightgreen.svg)](./pyproject.toml)
 [![License: MIT](https://img.shields.io/badge/license-MIT-lightgrey.svg)](./pyproject.toml)
 
-A polished command-line **Rock Paper Scissors** suite with:
+A polished command-line game suite with:
 
 - Classic RPS **and** RPSLS (lizard / Spock)
 - Six AI opponents (random, biased, counter, markov, pattern-break, adaptive)
@@ -13,6 +13,7 @@ A polished command-line **Rock Paper Scissors** suite with:
 - AI vs AI tournament and head-to-head challenge modes
 - Win-streak tracking and round history
 - Lifetime stats with win rate, persisted to disk, with CSV export
+- Six more games: tic-tac-toe (finish or block hint), higher-or-lower (warmer or colder), hangman (one `?` hint and a miss list), codebreaker (guess log), memory, and scramble
 - Colored TTY output (no third-party deps)
 
 ## Quick start
@@ -51,7 +52,17 @@ python3 rock_paper_scissors.py --tournament --tournament-rounds 40 --seed 7
 
 # Head-to-head challenge
 python3 rock_paper_scissors.py --challenge adaptive --ai markov --tournament-rounds 50 --seed 3
+
+# Other games
+python3 rock_paper_scissors.py --game tictactoe --opponent perfect --seed 1
+python3 rock_paper_scissors.py --game guess --seed 4
+python3 rock_paper_scissors.py --game hangman --seed 2
+python3 rock_paper_scissors.py --game code --seed 5
+python3 rock_paper_scissors.py --game memory --seed 6
+python3 rock_paper_scissors.py --game scramble --seed 2
 ```
+
+Hangman accepts `?` once. That reveals one hidden letter and does not spend a wrong guess. Wrong letters stay listed beside the mask. Tic-tac-toe names the cell that finishes your line, or the cell that blocks the computer. Codebreaker is bulls and cows: four different digits, eight tries. Each earlier try stays on screen with its bulls and cows. Memory shows a growing flash of digits 1–4; you repeat it. Higher-or-lower says warmer, colder, or same after the first miss. Scramble asks you to rebuild one word from the hangman list.
 
 ### Input
 
@@ -68,7 +79,9 @@ python3 rock_paper_scissors.py --challenge adaptive --ai markov --tournament-rou
 
 | Flag | Description |
 |------|-------------|
-| `--mode classic\|rpsls` | Game ruleset (default: `classic`) |
+| `--game rps\|tictactoe\|guess\|hangman\|code\|memory\|scramble` | Which game (default: `rps`) |
+| `--opponent random\|perfect` | Tic-tac-toe opponent (default: `perfect`) |
+| `--mode classic\|rpsls` | RPS ruleset (default: `classic`) |
 | `--ai random\|biased\|counter\|markov\|pattern-break\|adaptive` | Opponent strategy (default: `random`) |
 | `--best-of N` | First to `N//2+1` wins |
 | `--seed INT` | Seed RNG for reproducible AI play |
