@@ -145,6 +145,12 @@ def pick_word(rng: random.Random) -> str:
     return rng.choice(WORDS)
 
 
+def placed_count(secret: str, guess: str) -> int:
+    """Letters that already sit in the correct position."""
+
+    return sum(left == right for left, right in zip(secret, guess))
+
+
 def scramble_word(word: str, rng: random.Random) -> str:
     """An anagram of `word`. A one-letter word is returned as itself."""
 
@@ -459,18 +465,28 @@ def run_memory(
     del no_color
     sequence = new_memory(random.Random(seed), rounds)
     output_fn(f"Memory. Repeat each flash. {len(sequence)} rounds. Digits 1-4.")
-    output_fn("Type the digits separated by spaces, or q to stop.")
+    output_fn("Type the digits separated by spaces. ? shows the flash once more. q stops.")
+    replays = 1
     for length in range(1, len(sequence) + 1):
         shown = sequence[:length]
         output_fn("Watch: " + " ".join(shown))
-        try:
-            raw = input_fn("Repeat: ").strip().lower()
-        except EOFError:
-            output_fn("")
-            return 0
-        if raw in {"q", "quit", "exit"}:
-            output_fn("Thanks for playing!")
-            return 0
+        while True:
+            try:
+                raw = input_fn("Repeat: ").strip().lower()
+            except EOFError:
+                output_fn("")
+                return 0
+            if raw in {"q", "quit", "exit"}:
+                output_fn("Thanks for playing!")
+                return 0
+            if raw == "?":
+                if replays <= 0:
+                    output_fn("Replay already used.")
+                    continue
+                replays -= 1
+                output_fn("Watch: " + " ".join(shown))
+                continue
+            break
         if memory_matches(shown, raw):
             output_fn("Good.")
             continue
@@ -517,6 +533,6 @@ def run_scramble(
             noun = "try" if used == 1 else "tries"
             output_fn(f"Solved. The word was {word} in {used} {noun}.")
             return 0
-        output_fn("Not that word.")
+        output_fn(f"Not that word. {placed_count(word, raw)} in place.")
     output_fn(f"Out of tries. The word was {word}.")
     return 0

@@ -30,6 +30,7 @@ from rps.arcade import (
     run_memory,
     run_scramble,
     run_tictactoe,
+    placed_count,
     scramble_word,
     score_code,
     valid_code,
@@ -308,3 +309,25 @@ class ScrambleTests(unittest.TestCase):
         self.assertEqual(code, 0)
         self.assertTrue(any(f"Use {len(word)} letters." in line for line in lines))
         self.assertTrue(any(f"The word was {word}." in line for line in lines))
+
+    def test_a_miss_counts_letters_in_place(self):
+        self.assertEqual(placed_count("orbit", "orbit"), 5)
+        self.assertEqual(placed_count("orbit", "orzzz"), 2)
+        word = pick_word(random.Random(2))
+        wrong = "z" * len(word)
+        lines: list[str] = []
+        answers = iter([wrong, "q"])
+        code = run_scramble(seed=2, input_fn=lambda _prompt: next(answers), output_fn=lines.append)
+        self.assertEqual(code, 0)
+        self.assertTrue(any(f"Not that word. {placed_count(word, wrong)} in place." in line for line in lines))
+
+    def test_memory_replays_the_flash_once(self):
+        sequence = new_memory(random.Random(6))
+        answers = iter(["?", "?", " ".join(sequence[:1]), "q"])
+        lines: list[str] = []
+        code = run_memory(seed=6, input_fn=lambda _prompt: next(answers), output_fn=lines.append)
+        self.assertEqual(code, 0)
+        watches = [line for line in lines if line.startswith("Watch: ")]
+        self.assertGreaterEqual(len(watches), 2)
+        self.assertEqual(watches[0], watches[1])
+        self.assertTrue(any("Replay already used." in line for line in lines))

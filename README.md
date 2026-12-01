@@ -2,7 +2,7 @@
 
 [![CI](https://github.com/sebastianforbes/rock-paper-scissors-python/actions/workflows/ci.yml/badge.svg)](https://github.com/sebastianforbes/rock-paper-scissors-python/actions/workflows/ci.yml)
 [![Python 3.10+](https://img.shields.io/badge/python-3.10%2B-blue.svg)](https://www.python.org/downloads/)
-[![Version](https://img.shields.io/badge/version-2.6.0-brightgreen.svg)](./pyproject.toml)
+[![Version](https://img.shields.io/badge/version-2.7.0-brightgreen.svg)](./pyproject.toml)
 [![License: MIT](https://img.shields.io/badge/license-MIT-lightgrey.svg)](./pyproject.toml)
 
 A polished command-line game suite with:
@@ -13,7 +13,7 @@ A polished command-line game suite with:
 - AI vs AI tournament and head-to-head challenge modes
 - Win-streak tracking and round history
 - Lifetime stats with win rate, persisted to disk, with CSV export
-- Six more games: tic-tac-toe (finish or block hint), higher-or-lower (warmer or colder), hangman (one `?` hint and a miss list), codebreaker (guess log), memory, and scramble
+- Six more games: tic-tac-toe (finish or block hint), higher-or-lower (warmer or colder), hangman (one `?` hint and a miss list), codebreaker (guess log), memory (one replay), and scramble (letters in place)
 - Colored TTY output (no third-party deps)
 
 ## Quick start
@@ -62,7 +62,7 @@ python3 rock_paper_scissors.py --game memory --seed 6
 python3 rock_paper_scissors.py --game scramble --seed 2
 ```
 
-Hangman accepts `?` once. That reveals one hidden letter and does not spend a wrong guess. Wrong letters stay listed beside the mask. Tic-tac-toe names the cell that finishes your line, or the cell that blocks the computer. Codebreaker is bulls and cows: four different digits, eight tries. Each earlier try stays on screen with its bulls and cows. Memory shows a growing flash of digits 1–4; you repeat it. Higher-or-lower says warmer, colder, or same after the first miss. Scramble asks you to rebuild one word from the hangman list.
+Hangman accepts `?` once. That reveals one hidden letter and does not spend a wrong guess. Wrong letters stay listed beside the mask. Tic-tac-toe names the cell that finishes your line, or the cell that blocks the computer. Codebreaker is bulls and cows: four different digits, eight tries. Each earlier try stays on screen with its bulls and cows. Memory shows a growing flash of digits 1–4; you repeat it. Higher-or-lower says warmer, colder, or same after the first miss. Scramble asks you to rebuild one word from the hangman list, and a miss tells you how many letters are already in the right place. Memory lets you replay the current flash once with `?`.
 
 ### Input
 
